@@ -2198,18 +2198,41 @@ export default function App() {
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
             >
-              <div className="hero-icon-ring">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                </svg>
-              </div>
+             <div style={{ display: "flex", justifyContent: "center", alignItems: "center", margin: "0 auto 16px" }}>
+  <svg width="78" height="74" viewBox="10 8 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="feyMindHeroGrad" x1="15%" y1="90%" x2="85%" y2="10%">
+        <stop offset="0%" stopColor="#1D4ED8" />
+        <stop offset="50%" stopColor="#06B6D4" />
+        <stop offset="100%" stopColor="#2DD4BF" />
+      </linearGradient>
+    </defs>
+    {/* Mezuniyet Kepi */}
+    <path d="M14 34 L54 16 L94 34 L54 48 Z" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="4.4" strokeLinejoin="round" />
+    <path d="M28 40 V54 C36 50 43 49 47 49" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="4" strokeLinecap="round" />
+    <path d="M80 40 V54 C72 50 65 49 61 49" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="4" strokeLinecap="round" />
+    {/* Püskül */}
+    <path d="M89 36 V55" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="3.6" strokeLinecap="round" />
+    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#feyMindHeroGrad)" />
+    {/* Ses Dalgaları */}
+    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindHeroGrad)" />
+  </svg>
+</div>
 
               <h2>
                 Sıkıcı Notları <span className="hero-gradient-text">Canlı Derse</span> Çevir
               </h2>
               <p>
-                PDF, DOCX veya TXT dosyanı bırak; Akıllı Hoca bol örnekli ve esprili biçimde anlatsın. İstediğin cümleye tıkla, el kaldırıp sor veya mini sınavla kendini test et.
+                PDF, DOCX veya TXT dosyanı bırak; FeyMind bol örnekli ve esprili biçimde anlatsın. İstediğin cümleye tıkla, el kaldırıp sor veya mini sınavla kendini test et.
               </p>
 
               <div className="feature-chips">
