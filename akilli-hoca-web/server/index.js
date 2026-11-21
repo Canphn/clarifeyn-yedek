@@ -1,8 +1,8 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
-const path = require("path");
 const pdfParse = require("pdf-parse");
 const mammoth = require("mammoth");
 const { GoogleGenAI } = require("@google/genai");
@@ -1682,9 +1682,45 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Akıllı Hoca Backend http://localhost:${PORT} adresinde hazır.`);
-  if (process.env.GROQ_API_KEY) {
-    getGroqModels().catch(() => {});
+const fs = require("fs");
+
+// Uyku engelleyici kontrol adresi
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
+
+// Olası client/dist yollarını sırayla kontrol et
+const candidatePaths = [
+  path.join(__dirname, "..", "..", "client", "dist"),
+  path.resolve(process.cwd(), "client", "dist"),
+  path.resolve(process.cwd(), "..", "client", "dist"),
+];
+
+const frontendPath =
+  candidatePaths.find((p) => fs.existsSync(path.join(p, "index.html"))) ||
+  candidatePaths[0];
+
+console.log("Frontend static path:", frontendPath);
+console.log(
+  "index.html exists:",
+  fs.existsSync(path.join(frontendPath, "index.html"))
+);
+
+app.use(express.static(frontendPath));
+
+app.use((req, res, next) => {
+  if (req.method === "GET" && !req.path.startsWith("/api")) {
+    const indexHtml = path.join(frontendPath, "index.html");
+    if (fs.existsSync(indexHtml)) {
+      return res.sendFile(indexHtml);
+    }
+    return res
+      .status(404)
+      .send(`Build bulunamadı. Aranan yol: ${frontendPath}`);
   }
+  next();
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Sunucu ${PORT} portunda çalışıyor`);
 });
