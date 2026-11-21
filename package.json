@@ -1,0 +1,8 @@
+{
+  "name": "akilli-hoca",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npm --prefix akilli-hoca-web/server install && npm --prefix client install && npm --prefix client run build",
+    "start": "node akilli-hoca-web/server/index.js"
+  }
+}
