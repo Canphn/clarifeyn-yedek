@@ -1568,7 +1568,7 @@ const handleOpenFeynman = () => {
     whiteSpace: "nowrap",
   }}
 >
-  🎓 Şimdi Sen Anlat
+  🎓 Feyman Modu
 </button>
 
         {totalSentences > 0 && (
