@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import MindMapWall from "./MindMapWall";
+import FeynmanMode from "./FeynmanMode";
 
 const API_BASE = import.meta.env.DEV ? "http://localhost:3001" : "";
 const PREFETCH_COUNT = 6;
@@ -249,6 +250,7 @@ export default function App() {
   const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
   const [quizError, setQuizError] = useState("");
   const [pinnedQuizIds, setPinnedQuizIds] = useState({});
+  const [isFeynmanOpen, setIsFeynmanOpen] = useState(false);
 
   const fileInputRef = useRef(null);
   const askInputRef = useRef(null);
@@ -332,6 +334,18 @@ export default function App() {
     setSpeakingMsgId(null);
     setSpeakingQaSentenceIdx(-1);
   };
+const handleOpenFeynman = () => {
+  const activeText =
+    rawLessonTextRef.current ||
+    sentencesRef.current.map((s) => s.text).join(" ");
+  if (!activeText.trim()) {
+    alert("Feynman Modu'nu başlatmak için önce bir ders notu yüklemelisin.");
+    return;
+  }
+  stopCurrentAudio();
+  stopQaAudio();
+  setIsFeynmanOpen(true);
+};
 
   useEffect(() => {
     return () => {
@@ -1534,6 +1548,29 @@ export default function App() {
     <span style={{ color: "currentColor" }}>Mind</span>
   </span>
 </div>
+
+<button
+  type="button"
+  onClick={handleOpenFeynman}
+  style={{
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "7px",
+    padding: "8px 14px",
+    borderRadius: "10px",
+    border: "none",
+    cursor: "pointer",
+    fontWeight: 700,
+    fontSize: "0.86rem",
+    color: "#FFFFFF",
+    background: "linear-gradient(135deg, #1D4ED8, #06B6D4)",
+    boxShadow: "0 4px 12px rgba(6, 182, 212, 0.28)",
+    whiteSpace: "nowrap",
+  }}
+>
+  🎓 Şimdi Sen Anlat
+</button>
+
         {totalSentences > 0 && (
           <div className="workspace-tabs" role="tablist" aria-label="Çalışma Görünümü">
             <button
@@ -2482,8 +2519,19 @@ export default function App() {
               </form>
             </div>
           )}
-        </div>
+ </div>
       )}
+      <FeynmanMode
+        isOpen={isFeynmanOpen}
+        onClose={() => setIsFeynmanOpen(false)}
+        lessonText={
+          rawLessonTextRef.current ||
+          sentencesRef.current.map((s) => s.text).join(" ")
+        }
+        selectedVoice={voice}
+        theme={theme}
+        apiBase={API_BASE}
+      />
     </div>
   );
 }

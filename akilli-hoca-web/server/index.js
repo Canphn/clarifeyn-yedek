@@ -1671,6 +1671,186 @@ ${historyText}
   return res.status(503).json({ error: "Soru şu an yanıtlanamadı. Birazdan tekrar dene." });
 });
 
+// 3.9. FEYNMAN MODU - ÖĞRENCİ ANLATIMI DEĞERLENDİRME (Birincil: Gemini | Yedek: Groq)
+function normalizeFeynmanResult(raw) {
+  if (!raw || typeof raw !== "object") return null;
+
+  const rawScore = Number(raw.score);
+  const score = Number.isFinite(rawScore)
+    ? Math.max(0, Math.min(100, Math.round(rawScore)))
+    : 50;
+
+  const toStringList = (arr) =>
+    Array.isArray(arr)
+      ? arr
+          .map((item) => {
+            if (typeof item === "string") return item.trim();
+            if (item && typeof item === "object") {
+              const title = item.concept || item.title || item.whatYouSaid || "";
+              const desc = item.whyItMatters || item.correction || item.detail || "";
+              return [title, desc].filter(Boolean).join(": ").trim();
+            }
+            return "";
+          })
+          .filter(Boolean)
+      : [];
+
+  const level =
+    String(raw.level || "").trim() ||
+    (score >= 85
+      ? "Konuya Hakimsin"
+      : score >= 65
+      ? "İyi Gidiyorsun"
+      : score >= 40
+      ? "Temel Var, Eksikler Kaldı"
+      : "Tekrar Gözden Geçirelim");
+
+  return {
+    score,
+    level,
+    praise: String(raw.praise || "Kendi cümlelerinle anlatmaya çalışman öğrenmeyi hızlandırır.").trim(),
+    correctPoints: toStringList(raw.correctPoints),
+    missingPoints: toStringList(raw.missingPoints),
+    misconceptions: toStringList(raw.misconceptions),
+    followUpQuestion: String(raw.followUpQuestion || "").trim(),
+    spokenFeedback: String(raw.spokenFeedback || raw.praise || "").trim(),
+  };
+}
+
+app.post("/api/feynman", async (req, res) => {
+  const { lessonText, studentExplanation, previousFollowUp } = req.body || {};
+
+  const cleanLesson = String(lessonText || "").trim();
+  const cleanExplanation = String(studentExplanation || "").trim();
+
+  if (!cleanLesson) {
+    return res.status(400).json({ error: "Değerlendirme için önce bir ders notu yüklemelisin." });
+  }
+  if (cleanExplanation.length < 15) {
+    return res.status(400).json({ error: "Anlatımın çok kısa; en az birkaç cümleyle konuyu kendi sözlerinle açıkla." });
+  }
+
+  const sampledLesson = sampleTextForMindMap(cleanLesson, 13000);
+  const followUpContext = previousFollowUp
+    ? `\nÖnceki turda öğrenciye sorulan takip sorusu: "${previousFollowUp}"\nÖğrencinin bu soruyu ve eksik bıraktığı noktaları ne kadar kapattığını da değerlendir.`
+    : "";
+
+  const prompt = `Sen Richard Feynman tekniğiyle çalışan samimi, yapıcı ve dikkatli bir üniversite çalışma koçusun.
+Öğrenci aşağıda verilen ders notunu okudu/dinledi ve şimdi konuyu kendi cümleleriyle sana anlatıyor.
+
+Görevin: Öğrencinin anlatımını YALNIZCA ders notundaki bilgilerle karşılaştırıp eksiklerini ve kavram yanılgılarını netçe ortaya çıkarmak.
+
+Kurallar:
+- "score": 0 ile 100 arasında gerçekçi bir kavrama puanı ver (sadece 1-2 cümle yüzeysel anlatımsa 20-45 arası, temel fikir var ama kritik detaylar eksikse 50-75 arası, kapsamlı ve doğruysa 80-100 arası).
+- "level": Kısa durum etiketi (örn: "Konuya Hakimsin", "İyi Gidiyorsun", "Eksik Parçalar Var").
+- "praise": Öğrenciyi motive eden 1-2 cümlelik samimi geri bildirim.
+- "correctPoints": Öğrencinin doğru yakaladığı noktaları kısa, net maddeler halinde yaz (en fazla 5 madde).
+- "missingPoints": Ders notunda sınav açısından önemli olup öğrencinin hiç değinmediği veya yarım bıraktığı kavramları "Kavram: Kısa açıklaması" şeklinde yaz (en fazla 5 madde).
+- "misconceptions": Öğrencinin yanlış anlattığı veya birbiriyle karıştırdığı bir yer varsa doğrusunu yaz; yanlış yoksa boş dizi [] bırak.
+- "followUpQuestion": Öğrencinin eksik bıraktığı en kritik noktayı kendi kendine fark etmesini sağlayacak, meraklı bir öğrenci gibi sorulmuş tek bir basit soru yaz (eğer puan 90+ ve eksik yoksa konuyu derinleştiren bir uygulama sorusu sor).
+- "spokenFeedback": Sesli okunmaya uygun, akıcı Türkçe ile 3-4 cümlelik özet değerlendirme ve sonunda takip sorusu. Kalın (**), madde işareti (-) veya emoji KULLANMA.
+- ÇIKTI OLARAK SADECE GEÇERLİ JSON NESNESİ DÖNDÜR, başına veya sonuna başka hiçbir yazı yazma.
+
+Format:
+{
+  "score": 72,
+  "level": "İyi Gidiyorsun",
+  "praise": "Ana mantığı çok güzel sadeleştirmişsin.",
+  "correctPoints": ["Doğru açıklanan kavram 1"],
+  "missingPoints": ["Atlanan Kavram: Notta geçen önemi ve kısa tanımı"],
+  "misconceptions": [],
+  "followUpQuestion": "Peki bu süreçte X olmasaydı sistem nasıl tepki verirdi?",
+  "spokenFeedback": "Ana mantığı gerçekten sade ve anlaşılır özetlemişsin..."
+}
+${followUpContext}
+
+Ders Notu:
+${sampledLesson}
+
+Öğrencinin Kendi Anlatımı:
+${cleanExplanation}`;
+
+  const cooldowns = (globalThis.__geminiCooldowns ||= {});
+  const geminiModels = ["gemini-3.8-flash", "gemini-3.6-flash"];
+
+  // 1. ÖNCELİK: GEMINI
+  if (process.env.USE_GROQ_ONLY !== "true") {
+    for (const modelName of geminiModels) {
+      if (Date.now() < (cooldowns[modelName] || 0)) continue;
+      try {
+        console.log(`Feynman Modu -> Gemini (${modelName})...`);
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model: modelName,
+            contents: prompt,
+            config: { temperature: 0.4, maxOutputTokens: 2048 },
+          }),
+          10000,
+          "FEYNMAN_GEMINI_TIMEOUT"
+        );
+
+        const parsed = parseJsonSafe(response.text || "");
+        const result = normalizeFeynmanResult(parsed);
+        if (result) {
+          return res.json({ result, provider: "gemini" });
+        }
+      } catch (err) {
+        const msg = err?.message || String(err);
+        if (err?.status === 429 || /429|RESOURCE_EXHAUSTED/i.test(msg)) {
+          const isDaily = /PerDay|daily|limit:\s*0/i.test(msg);
+          cooldowns[modelName] = Date.now() + (isDaily ? 60 * 60 * 1000 : 60 * 1000);
+        }
+        console.warn(`Feynman Modu -> Gemini (${modelName}) geçildi:`, msg.slice(0, 80));
+      }
+    }
+  }
+
+  // 2. YEDEK: GROQ
+  if (process.env.GROQ_API_KEY) {
+    const groqModels = await getGroqModels();
+    for (const modelName of groqModels.slice(0, 3)) {
+      try {
+        console.log(`Feynman Modu -> Groq (${modelName})...`);
+        const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: modelName,
+            temperature: 0.35,
+            max_tokens: 2048,
+            response_format: { type: "json_object" },
+            messages: [
+              {
+                role: "system",
+                content: "Sadece geçerli bir JSON nesnesi döndür. Başka hiçbir metin ekleme.",
+              },
+              { role: "user", content: prompt },
+            ],
+          }),
+          signal: AbortSignal.timeout(20000),
+        });
+
+        if (!groqRes.ok) throw new Error(`Groq HTTP ${groqRes.status}`);
+        const data = await groqRes.json();
+        const parsed = parseJsonSafe(data?.choices?.[0]?.message?.content || "");
+        const result = normalizeFeynmanResult(parsed);
+        if (result) {
+          return res.json({ result, provider: "groq" });
+        }
+      } catch (groqErr) {
+        console.error(`Feynman Modu -> Groq (${modelName}) hatası:`, groqErr.message);
+      }
+    }
+  }
+
+  return res.status(503).json({
+    error: "Anlatım şu an değerlendirilemedi (sunucular yoğun). Birazdan tekrar dene.",
+  });
+});
+
 app.use("/api", (req, res) => {
   res.status(404).json({ error: `API rotası bulunamadı: ${req.method} ${req.originalUrl}` });
 });
