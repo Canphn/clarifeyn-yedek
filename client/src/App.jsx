@@ -1500,18 +1500,40 @@ export default function App() {
     <div className="app-shell" data-theme={theme}>
       {/* ÜST BAR */}
       <header className="topbar">
-        <div className="brand">
-          <div className="brand-logo">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-              <path d="M6 12v5c3 3 9 3 12 0v-5" />
-            </svg>
-          </div>
-          <div className="brand-text">
-            <h1>Akıllı Hoca</h1>
-            <span className="brand-sub">Sesli Ders Stüdyosu</span>
-          </div>
-        </div>
+<div className="brand" style={{ display: "flex", alignItems: "center", gap: "10px", userSelect: "none" }}>
+  <svg width="42" height="40" viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="feyMindCapGrad" x1="15%" y1="90%" x2="85%" y2="10%">
+        <stop offset="0%" stopColor="#1D4ED8" />
+        <stop offset="50%" stopColor="#06B6D4" />
+        <stop offset="100%" stopColor="#2DD4BF" />
+      </linearGradient>
+    </defs>
+    {/* Mezuniyet Kepi */}
+    <path d="M14 34 L54 16 L94 34 L54 48 Z" stroke="url(#feyMindCapGrad)" strokeWidth="4.4" strokeLinejoin="round" />
+    <path d="M28 40 V54 C36 50 43 49 47 49" stroke="url(#feyMindCapGrad)" strokeWidth="4" strokeLinecap="round" />
+    <path d="M80 40 V54 C72 50 65 49 61 49" stroke="url(#feyMindCapGrad)" strokeWidth="4" strokeLinecap="round" />
+    {/* Püskül */}
+    <path d="M89 36 V55" stroke="url(#feyMindCapGrad)" strokeWidth="3.6" strokeLinecap="round" />
+    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#feyMindCapGrad)" />
+    {/* Ses Dalgaları */}
+    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindCapGrad)" />
+  </svg>
+
+  <span style={{ fontSize: "1.5rem", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}>
+    <span style={{ color: "#18B6D9" }}>Fey</span>
+    <span style={{ color: "currentColor" }}>Mind</span>
+  </span>
+</div>
         {totalSentences > 0 && (
           <div className="workspace-tabs" role="tablist" aria-label="Çalışma Görünümü">
             <button
@@ -1845,7 +1867,7 @@ export default function App() {
                         return (
                           <div key={msg.id} className={`chat-bubble ${msg.role}`}>
                             <div className="bubble-role">
-                              {msg.role === "user" ? "Sen" : "Akıllı Hoca"}
+                              {msg.role === "user" ? "Sen" : "FeyMind"}
                             </div>
 
                             {msg.role === "assistant" && qaSentences.length > 0 ? (
