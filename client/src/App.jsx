@@ -1517,30 +1517,30 @@ const handleOpenFeynman = () => {
 <div className="brand" style={{ display: "flex", alignItems: "center", gap: "10px", userSelect: "none" }}>
   <svg width="42" height="40" viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="feyMindCapGrad" x1="15%" y1="90%" x2="85%" y2="10%">
+      <linearGradient id="ClariFeynCapGrad" x1="15%" y1="90%" x2="85%" y2="10%">
         <stop offset="0%" stopColor="#1D4ED8" />
         <stop offset="50%" stopColor="#06B6D4" />
         <stop offset="100%" stopColor="#2DD4BF" />
       </linearGradient>
     </defs>
     {/* Mezuniyet Kepi */}
-    <path d="M14 34 L54 16 L94 34 L54 48 Z" stroke="url(#feyMindCapGrad)" strokeWidth="4.4" strokeLinejoin="round" />
-    <path d="M28 40 V54 C36 50 43 49 47 49" stroke="url(#feyMindCapGrad)" strokeWidth="4" strokeLinecap="round" />
-    <path d="M80 40 V54 C72 50 65 49 61 49" stroke="url(#feyMindCapGrad)" strokeWidth="4" strokeLinecap="round" />
+    <path d="M14 34 L54 16 L94 34 L54 48 Z" stroke="url(#ClariFeynCapGrad)" strokeWidth="4.4" strokeLinejoin="round" />
+    <path d="M28 40 V54 C36 50 43 49 47 49" stroke="url(#ClariFeynCapGrad)" strokeWidth="4" strokeLinecap="round" />
+    <path d="M80 40 V54 C72 50 65 49 61 49" stroke="url(#ClariFeynCapGrad)" strokeWidth="4" strokeLinecap="round" />
     {/* Püskül */}
-    <path d="M89 36 V55" stroke="url(#feyMindCapGrad)" strokeWidth="3.6" strokeLinecap="round" />
-    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#feyMindCapGrad)" />
+    <path d="M89 36 V55" stroke="url(#ClariFeynCapGrad)" strokeWidth="3.6" strokeLinecap="round" />
+    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#ClariFeynCapGrad)" />
     {/* Ses Dalgaları */}
-    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#feyMindCapGrad)" />
-    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindCapGrad)" />
+    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#ClariFeynCapGrad)" />
+    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#ClariFeynCapGrad)" />
   </svg>
 
   <span style={{ fontSize: "1.5rem", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}>
@@ -1904,7 +1904,7 @@ const handleOpenFeynman = () => {
                         return (
                           <div key={msg.id} className={`chat-bubble ${msg.role}`}>
                             <div className="bubble-role">
-                              {msg.role === "user" ? "Sen" : "FeyMind"}
+                              {msg.role === "user" ? "Sen" : "ClariFeyn"}
                             </div>
 
                             {msg.role === "assistant" && qaSentences.length > 0 ? (
@@ -2238,30 +2238,30 @@ const handleOpenFeynman = () => {
              <div style={{ display: "flex", justifyContent: "center", alignItems: "center", margin: "0 auto 16px" }}>
   <svg width="78" height="74" viewBox="10 8 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="feyMindHeroGrad" x1="15%" y1="90%" x2="85%" y2="10%">
+      <linearGradient id="ClariFeynHeroGrad" x1="15%" y1="90%" x2="85%" y2="10%">
         <stop offset="0%" stopColor="#1D4ED8" />
         <stop offset="50%" stopColor="#06B6D4" />
         <stop offset="100%" stopColor="#2DD4BF" />
       </linearGradient>
     </defs>
     {/* Mezuniyet Kepi */}
-    <path d="M14 34 L54 16 L94 34 L54 48 Z" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="4.4" strokeLinejoin="round" />
-    <path d="M28 40 V54 C36 50 43 49 47 49" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="4" strokeLinecap="round" />
-    <path d="M80 40 V54 C72 50 65 49 61 49" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="4" strokeLinecap="round" />
+    <path d="M14 34 L54 16 L94 34 L54 48 Z" fill="none" stroke="url(#ClariFeynHeroGrad)" strokeWidth="4.4" strokeLinejoin="round" />
+    <path d="M28 40 V54 C36 50 43 49 47 49" fill="none" stroke="url(#ClariFeynHeroGrad)" strokeWidth="4" strokeLinecap="round" />
+    <path d="M80 40 V54 C72 50 65 49 61 49" fill="none" stroke="url(#ClariFeynHeroGrad)" strokeWidth="4" strokeLinecap="round" />
     {/* Püskül */}
-    <path d="M89 36 V55" fill="none" stroke="url(#feyMindHeroGrad)" strokeWidth="3.6" strokeLinecap="round" />
-    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#feyMindHeroGrad)" />
+    <path d="M89 36 V55" fill="none" stroke="url(#ClariFeynHeroGrad)" strokeWidth="3.6" strokeLinecap="round" />
+    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#ClariFeynHeroGrad)" />
     {/* Ses Dalgaları */}
-    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#feyMindHeroGrad)" />
-    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#feyMindHeroGrad)" />
+    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
+    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#ClariFeynHeroGrad)" />
   </svg>
 </div>
 
@@ -2269,7 +2269,7 @@ const handleOpenFeynman = () => {
                 Sıkıcı Notları <span className="hero-gradient-text">Canlı Derse</span> Çevir
               </h2>
               <p>
-                PDF, DOCX veya TXT dosyanı bırak; FeyMind bol örnekli ve esprili biçimde anlatsın. İstediğin cümleye tıkla, el kaldırıp sor veya mini sınavla kendini test et.
+                PDF, DOCX veya TXT dosyanı bırak; ClariFeyn bol örnekli ve esprili biçimde anlatsın. İstediğin cümleye tıkla, el kaldırıp sor veya mini sınavla kendini test et.
               </p>
 
               <div className="feature-chips">
