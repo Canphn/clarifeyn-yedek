@@ -1514,39 +1514,43 @@ const handleOpenFeynman = () => {
     <div className="app-shell" data-theme={theme}>
       {/* ÜST BAR */}
       <header className="topbar">
-<div className="brand" style={{ display: "flex", alignItems: "center", gap: "10px", userSelect: "none" }}>
-  <svg width="42" height="40" viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="ClariFeynCapGrad" x1="15%" y1="90%" x2="85%" y2="10%">
-        <stop offset="0%" stopColor="#1D4ED8" />
-        <stop offset="50%" stopColor="#06B6D4" />
-        <stop offset="100%" stopColor="#2DD4BF" />
-      </linearGradient>
-    </defs>
-    {/* Mezuniyet Kepi */}
-    <path d="M14 34 L54 16 L94 34 L54 48 Z" stroke="url(#ClariFeynCapGrad)" strokeWidth="4.4" strokeLinejoin="round" />
-    <path d="M28 40 V54 C36 50 43 49 47 49" stroke="url(#ClariFeynCapGrad)" strokeWidth="4" strokeLinecap="round" />
-    <path d="M80 40 V54 C72 50 65 49 61 49" stroke="url(#ClariFeynCapGrad)" strokeWidth="4" strokeLinecap="round" />
-    {/* Püskül */}
-    <path d="M89 36 V55" stroke="url(#ClariFeynCapGrad)" strokeWidth="3.6" strokeLinecap="round" />
-    <path d="M89 54 L85.5 65 H92.5 Z" fill="url(#ClariFeynCapGrad)" />
-    {/* Ses Dalgaları */}
-    <rect x="26" y="58" width="3.6" height="8" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="32.2" y="53" width="3.6" height="18" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="38.4" y="47" width="3.6" height="30" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="44.6" y="40" width="3.6" height="44" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="50.8" y="34" width="3.6" height="56" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="57" y="39" width="3.6" height="46" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="63.2" y="45" width="3.6" height="34" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="69.4" y="50" width="3.6" height="24" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="75.6" y="54" width="3.6" height="16" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-    <rect x="81.8" y="58" width="3.6" height="8" rx="1.8" fill="url(#ClariFeynCapGrad)" />
-  </svg>
+<div className="brand">
+  <div className="brand-emblem" aria-hidden="true">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="clarifeynGrad" x1="4" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#2563eb" />
+          <stop offset="55%" stopColor="#06b6d4" />
+          <stop offset="100%" stopColor="#2dd4bf" />
+        </linearGradient>
+      </defs>
+      {/* Mezuniyet kepi */}
+      <path
+        d="M22 6L39 14L22 22L5 14L22 6Z"
+        stroke="url(#clarifeynGrad)"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      {/* Kep püskülü */}
+      <path d="M35.5 16V23.5" stroke="url(#clarifeynGrad)" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="35.5" cy="25.2" r="1.6" fill="#06b6d4" />
+      {/* Ses dalgası çizgileri */}
+      <line x1="11.5" y1="20.5" x2="11.5" y2="27.5" stroke="url(#clarifeynGrad)" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="15" y1="18.5" x2="15" y2="31" stroke="url(#clarifeynGrad)" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="18.5" y1="16.5" x2="18.5" y2="34.5" stroke="url(#clarifeynGrad)" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="22" y1="14.5" x2="22" y2="38" stroke="url(#clarifeynGrad)" strokeWidth="2.4" strokeLinecap="round" />
+      <line x1="25.5" y1="16.5" x2="25.5" y2="34.5" stroke="url(#clarifeynGrad)" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="29" y1="18.5" x2="29" y2="31" stroke="url(#clarifeynGrad)" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="32.5" y1="20.5" x2="32.5" y2="27.5" stroke="url(#clarifeynGrad)" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  </div>
 
-  <span style={{ fontSize: "1.5rem", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}>
-    <span style={{ color: "#18B6D9" }}>Fey</span>
-    <span style={{ color: "currentColor" }}>Mind</span>
-  </span>
+  <div className="brand-text">
+    <h1 className="brand-wordmark">
+      <span className="brand-clari">Clari</span>
+      <span className="brand-feyn">Feyn</span>
+    </h1>
+  </div>
 </div>
 
 <button
