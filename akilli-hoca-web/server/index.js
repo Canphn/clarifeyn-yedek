@@ -137,7 +137,7 @@ async function streamFromGroq(systemPrompt, userText, onChunk) {
   }
 
   const usableModels = models.slice(0, 4);
-  const chunks = splitTextIntoChunks(userText, 8000);
+  const chunks = splitTextIntoChunks(userText, 6000);
   console.log(`Groq özetleme: Metin ${chunks.length} parçaya bölündü.`);
 
   for (let chunkIdx = 0; chunkIdx < chunks.length; chunkIdx++) {
@@ -165,12 +165,12 @@ async function streamFromGroq(systemPrompt, userText, onChunk) {
             "Content-Type": "application/json",
             Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
           },
-          signal: AbortSignal.timeout(20000),
+          signal: AbortSignal.timeout(35000),
           body: JSON.stringify({
             model: modelId,
             stream: true,
-            temperature: 0.75,
-            max_tokens: 1800,
+            temperature: 0.6,
+            max_tokens: 4096,
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: `${chunkNote}Ders Notu:\n${chunkText}` },
@@ -513,13 +513,13 @@ app.post("/api/summarize", async (req, res) => {
   res.setHeader("Connection", "keep-alive");
   if (res.flushHeaders) res.flushHeaders();
 
-  const systemPrompt = `Sen dersleri efsane anlatan, zeki, kıvrak esprili ve öğrencilerin dersine severek girdiği samimi bir üniversite hocasısın.
-Sana verilen ders notlarını hiçbir önemli kavramı, tanımı veya sınavda çıkabilecek kritik detayı atlamadan sesli anlatıma uygun şekilde özetle.
+  const systemPrompt = `Sen konuları sade, akıcı ve zihinde kalıcı şekilde anlatan deneyimli bir üniversite hocasısın.
+Sana verilen ders notunu hiçbir bölümü, başlığı, önemli kavramı veya sınavda çıkabilecek kritik detayı atlamadan başından sonuna kadar eksiksiz ve sesli anlatıma uygun biçimde özetle.
 
 Anlatım Tarzı ve Kurallar:
-- Her önemli kavramı sadece tanımlayıp geçme; her bölümde mutlaka günlük hayattan, üniversite yaşamından, oyunlardan veya teknolojiden en az 2 tane somut, akılda kalıcı ve komik örnek ver.
-- Her bölümde en az bir tane doğal, zekice ve amfi havasında espri yap; vize-final gecesi öğrenci psikolojisine hafifçe takıl.
-- Espri yaparken bilimsel doğruluğu ve sınavda çıkabilecek teknik detayları asla eksiltme.
+- Öncelikle ders notunun kendi içindeki somut örnekleri ve senaryoları bozmadan kullan; metindeki bilgiyi asla tersine çevirme veya dışarıdan alakasız bilgi uydurma.
+- Metinde hiç örnek yoksa kavramı netleştirmek için en fazla 1 tane kısa ve gerçekçi günlük hayat örneği ekle.
+- Anlatım samimi ve sıcak olsun; ancak her bölümde espri yapmaya zorlama. Tüm ders boyunca en fazla 1 veya 2 doğal benzetme kullan, "vize-final gecesi" gibi kalıp şakaları tekrarlama.
 - Konuyu mantıklı bölümlere ayır ve her bölümün başına sadece "## Bölüm Başlığı" formatında başlık koy.
 - Öğrencinin mutlaka bilmesi gereken önemli terimleri, formülleri veya sınav ipuçlarını ayrı bir satırda tam olarak şu formatta yaz (her bölümde 1 veya 2 adet):
 [[NOT: Kavram veya Terim | Tek cümlelik net, akılda kalıcı açıklama]]
